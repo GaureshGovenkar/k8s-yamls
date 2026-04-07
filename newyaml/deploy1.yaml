@@ -1,0 +1,26 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata: 
+        name: grras-deploy1 
+spec: 
+        replicas: 8
+        minReadySeconds: 10
+        selector: 
+             matchLabels: 
+                app: prod
+        strategy:
+         rollingUpdate:
+            maxSurge: 0  #how many pods we can add at a time 
+            maxUnavailable: 2 #maxUnavailable define how many pods can be unavailable
+                              #during the rolling update
+         type: RollingUpdate
+        template: 
+                metadata: 
+                        name: podrs 
+                        labels: 
+                                app: prod 
+                spec: 
+                        containers: 
+                        - name: nginx 
+                          image: nginx:1.17.10
+                          imagePullPolicy: IfNotPresent 

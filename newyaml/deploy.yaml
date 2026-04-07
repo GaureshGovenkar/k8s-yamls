@@ -1,0 +1,26 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata: 
+        name: grras-deploy-10 
+spec: 
+        replicas: 15 
+        selector: 
+             matchLabels: 
+                app: prod 
+        template: 
+                metadata: 
+                        name: pod-deploy 
+                        labels: 
+                                app: prod 
+                spec:
+                       # nodeName: node1.example.com
+                        containers: 
+                        - name: nginx 
+                          image: nginx:1.17.10
+                        tolerations:
+                        - key: "node-role.kubernetes.io/master"
+                          effect: "NoSchedule"
+                        - key: "node"
+                          operator: "Equal"
+                          value: "node1"
+                          effect: "NoSchedule"

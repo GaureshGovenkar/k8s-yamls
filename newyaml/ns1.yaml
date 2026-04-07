@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  creationTimestamp: "2021-07-04T05:44:42Z"
+  labels:
+    kubernetes.io/metadata.name: grras1
+  name: grras1
+  uid: 064e34ac-f9dd-4631-b560-509fa94cd1f9
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active

@@ -1,0 +1,21 @@
+apiVersion: apps/v1 
+kind: DaemonSet 
+metadata: 
+        name: grrasds
+spec: 
+        selector: 
+             matchLabels: 
+                app: prod 
+        template: 
+                metadata: 
+                        name: podrs 
+                        labels: 
+                                app: prod 
+                spec: 
+                        containers: 
+                        - name: httpd 
+                          image: httpd 
+#                        tolerations:
+#                        - operator: "Exists"
+#                          effect: "NoExecute"
+

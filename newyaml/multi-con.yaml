@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+        name: myfirstpod
+        labels:
+             type: demo
+spec:
+        containers:
+          - name: con1
+            image: centos
+            args: ["sleep","30"]
+#            imagePullPolicy: Never
+          - name: con2
+            image: nginx
+            imagePullPolicy: Never

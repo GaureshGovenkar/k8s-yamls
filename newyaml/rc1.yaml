@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: rc2
+spec:
+  replicas: 5
+  selector:
+     app: prod
+  template:
+    metadata:
+      name: nginx
+      labels:
+        app: prod
+    spec:
+      containers:
+      - name: nginx
+        image: nginx

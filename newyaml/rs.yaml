@@ -1,0 +1,31 @@
+apiVersion: apps/v1 
+kind: ReplicaSet 
+metadata: 
+        name: grrasrs1
+spec: 
+        replicas: 5 
+        selector: 
+             matchLabels: 
+                app: prod 
+        template: 
+                metadata: 
+                        name: podrs 
+                        labels: 
+                                app: prod 
+                spec: 
+                        containers: 
+                        - name: nginx 
+                          image: nginx 
+                          resources:
+                             requests:
+                                memory: "50Mi"
+                                cpu: "200m"
+                             limits:
+                                memory: "1Gi"
+                                cpu: "750m"
+
+                   #     tolerations:
+                    #    - key: "node-role.kubernetes.io/master"
+                     #     operator: "Exists"
+                      #    effect: "NoSchedule"
+

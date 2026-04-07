@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+        name: init-pod1
+        labels:
+             type: demo
+spec:
+        containers:
+          - name: con1
+            image: nginx
+            args: ["sleep","3600"]
+        initContainers:
+          - name: con2
+            image: nginx
+           # args: ["sleep","30"]

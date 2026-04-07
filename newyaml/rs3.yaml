@@ -1,0 +1,20 @@
+apiVersion: apps/v1 
+kind: ReplicaSet 
+metadata: 
+        name: rs12 
+spec: 
+        replicas: 5 
+        selector: 
+             matchExpressions: 
+                - key: app 
+                  operator: Exists 
+        template: 
+                metadata: 
+                        name: podrs 
+                        labels: 
+                          app: manager 
+                          env: demo
+                spec: 
+                        containers: 
+                        - name: nginx 
+                          image: nginx:1.18.0
